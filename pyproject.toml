@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weatherapi-cli"
+version = "0.1.0"
+description = "A script-friendly WeatherAPI CLI for current conditions and forecast."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Evan Swofford"}]
+dependencies = ["requests>=2.31"]
+
+[project.optional-dependencies]
+disk = ["requests-cache>=1.2"]
+
+[project.scripts]
+weather = "weather:main"
+
+[tool.setuptools]
+py-modules = ["weather"]
+
+[tool.setuptools.package-data]
+# (none)
